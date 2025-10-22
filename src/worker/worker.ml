@@ -22,6 +22,7 @@ let sync_get url =
     | _ -> None
 
 let filename_of_module unit_name =
+  let unit_name = Ocaml_typing.Compilation_unit.Name.to_string unit_name in
   Printf.sprintf "%s.cmi" (String.uncapitalize_ascii unit_name)
 
 let reset_dirs () =
@@ -42,6 +43,7 @@ let add_dynamic_cmis dcs =
     in
 
     List.iter ~f:(fun name ->
+      let name = Ocaml_typing.Compilation_unit.Name.of_string name in
       let filename = filename_of_module name in
       match fetch (filename_of_module name) with
       | Some content ->
