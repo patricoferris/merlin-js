@@ -25,7 +25,7 @@ let _ =
   let worker = Worker.create (Jstr.v "workers/merlin_lsp_worker.bc.js") in
   let transport = worker_transport worker in
   let keymap =
-    State.Facet.of_ Keymap.keymap Extensions.jump_to_definition_keymap
+    State.Facet.of_ Keymap.keymap [ Extensions.jump_to_definition_keymap ]
   in
   let extensions = Extensions.language_server_extensions () in
   let client =
@@ -53,12 +53,13 @@ let _ =
   in
   let state =
     let extensions =
-      [
-        basic_setup;
-        keymap;
-        Merlin_codemirror.ocaml;
-        LSPClient.plugin client ~file_uri ~language_id:"ocaml" ();
-      ]
+      Extension.of_list
+        [
+          basic_setup;
+          keymap;
+          Merlin_codemirror.ocaml;
+          LSPClient.plugin client ~file_uri ~language_id:"ocaml" ();
+        ]
     in
     State.EditorState.create
       ~config:
